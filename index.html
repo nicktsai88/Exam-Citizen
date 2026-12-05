@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>公民科解析目錄｜Firebase 雲端同步版 v3</title>
+<title>公民科學習闖關儀表板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{--ink:#49362f;--red:#ad3947;--cream:#fffaf4;--line:#eadbd0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(#eadfd5 1px,transparent 1px) 0 0/22px 22px,var(--cream);color:var(--ink);font-family:'Noto Sans TC',sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d98672;outline-offset:2px}.wrap{max-width:1180px;margin:auto;padding:30px 20px 90px}header{text-align:center;padding:40px 14px 28px}header h1{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.06em;margin:8px 0;color:#79313f}header p{color:#776760;margin:8px 0 20px}.pill{display:inline-block;border-radius:30px;background:white;border:1px solid var(--line);padding:8px 18px;font-weight:700}.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}.btn{border:0;border-radius:12px;background:var(--red);color:white;padding:10px 17px;font-weight:700}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#fff;color:var(--red);border:1px solid #d7afb5}.btn.ghost{background:transparent;color:#725d56;padding:7px 10px}.search{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:white;width:min(350px,100%)}.notice{font-size:.9rem;color:#826e66;text-align:center;margin:12px 0 34px}.group{margin:0 0 42px}.group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:18px}.group-head h2{font-size:1.45rem;margin:0}.group-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.count{font-size:.85rem;color:#806b63}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-top:5px solid #c46769;border-radius:15px;padding:18px;box-shadow:0 5px 15px #65402a12;min-height:145px;display:flex;flex-direction:column;gap:8px}.card.done{border-color:#66a780;border-top-color:#4b9a6a;background:#f5fff8}.card-title{font-size:1.18rem;font-weight:900;overflow-wrap:anywhere}.card a{color:#8e3047;font-weight:700;text-decoration:none;overflow-wrap:anywhere}.card a:hover{text-decoration:underline}.card-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:auto}.empty{border:2px dashed #dfcec0;border-radius:14px;padding:22px;color:#85736b;background:#fff9}.muted{color:#86766f;font-size:.88rem}.modal-back{position:fixed;inset:0;background:#201b1b9c;display:grid;place-items:center;padding:20px;z-index:10}.modal{background:white;border-radius:18px;padding:25px;width:min(460px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 18px}.field{display:block;font-weight:700;margin:13px 0}.field input{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #cabdb6}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}footer{text-align:center;color:#8b7a72;font-size:.85rem}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#49362f;color:#fff;padding:10px 18px;border-radius:10px;z-index:20}#toast[hidden],.modal-back[hidden]{display:none}@media(max-width:600px){.wrap{padding:12px 15px 60px}header{padding-top:26px}.group-head{align-items:flex-start}.group-actions{width:100%}.grid{grid-template-columns:1fr}}
@@ -11,9 +11,37 @@
 .group-identity{display:flex;align-items:center;gap:22px;max-width:100%;min-width:0}.group-identity h2{min-width:0;overflow-wrap:anywhere}.book-cover{width:188px;height:264px;object-fit:contain;background:#f5eee7;border-radius:8px;flex-shrink:0}.cover-preview{display:block;max-width:100%;height:220px;object-fit:contain;margin:16px auto}.cover-preview[hidden]{display:none}.cover-hint{font-size:.88rem;color:#806b63;line-height:1.7}.cover-progress{width:100%}button:disabled{opacity:.55;cursor:wait}.order-button:disabled{cursor:not-allowed}.modal{max-height:90vh;overflow:auto}
 @media(max-width:600px){.group-identity{width:100%;flex-direction:column;align-items:flex-start;gap:14px}.book-cover{width:160px;height:225px;max-width:100%}}
 [hidden]{display:none!important}
+.dashboard{background:#fff;border:1px solid var(--line);padding:clamp(14px,3vw,26px);border-radius:18px;margin:20px 0}
+.dashboard h2{margin:0 0 14px}.dashboard small{display:block;margin-top:12px;color:#695a51}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.summary-card{border-radius:12px;background:#f4f7ef;padding:14px;line-height:1.7}.summary-card strong{display:block;color:#26583e}.summary-card progress{width:100%;height:9px;accent-color:#367655;display:block;margin:7px 0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.card{padding:14px;min-width:0}.unit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.unit-head label{display:flex;align-items:baseline;gap:6px}.unit-head a,.lesson-missing{font-size:.82rem;border-radius:8px;background:#f5eee6;padding:7px;flex:none}
+.practice{width:100%;border-collapse:collapse;text-align:center;font-size:.87rem}.practice th,.practice td{padding:7px 1px;border-top:1px solid var(--line)}.practice th[scope=row]{text-align:left}.practice select{font:inherit;background:white;color:var(--ink);border:1px solid #bea99b;border-radius:5px;max-width:100%;height:30px}.card input[type=checkbox]{width:17px;height:17px;accent-color:#367655;vertical-align:middle;cursor:pointer}.practice td input{display:block;margin:0 auto 4px}.btn[aria-pressed=true]{background:#49362f;color:white}
+@media(max-width:650px){#summary{grid-template-columns:1fr}.summary-card{padding:10px 14px}.group{padding:12px}.wrap{padding-inline:10px}}
+
+.dashboard{border-top:5px solid #37705a}.dashboard h2{color:#244c3d}.filters,.people,.round-grid,.pair{display:flex;gap:10px;flex-wrap:wrap}.filters{align-items:center}.filters label{font-weight:700}.filters select,.filter{font:inherit;color:#234a3b;background:#fff;border:1px solid #b7c8be;border-radius:9px;padding:8px 12px}.filter[aria-pressed=true]{color:white;background:#28583f}.panel{border-top:1px solid #d6e0d7;margin-top:18px;padding-top:14px;min-width:0}.panel h3{margin:0 0 10px;color:#234a3b}.panel p,.panel small{color:#56645c}.panel small{margin:2px 0}.round-grid .filter{flex:1;min-width:130px;text-align:left;display:grid;gap:4px;background:#f0f6ef;color:#274635}.round-grid .filter[aria-pressed=true]{outline:2px solid #2b6647}.round-grid progress{width:100%;height:10px;accent-color:#387758}.pair>.panel{flex:1 1 240px}.entry,#visual .panel>.filter{padding:8px 10px;margin:4px 0}.entry{border-left:3px solid #ce9762;background:#faf6ef}.entry small,.matrix small{display:block}.panel a{color:#245d45;font-weight:700;text-underline-offset:3px}.matrix{overflow-x:auto}.matrix table{width:100%;border-collapse:collapse}.matrix th,.matrix td{text-align:center;padding:8px 4px;border-bottom:1px solid #e4eae3}.matrix :is(th,td):first-child{text-align:left}.cell{display:inline-block;border-radius:6px;padding:4px 6px;background:#f0f1ef;color:#454d47;white-space:nowrap}.toneA{background:#c5e7ce;color:#174d2b}.toneB{background:#daeafa;color:#174d77}.toneC{background:#ffdfbb;color:#764211}.awaiting{background:white;border:1px dashed #8c7251}.distrow{display:grid;grid-template-columns:38px 1fr 65px;align-items:center;gap:10px;margin:6px 0}.track{background:#edf1ec;border-radius:9px;overflow:hidden}.track i{display:block;height:10px}.fillA{background:#47825b}.fillB{background:#5285ac}.fillC{background:#cf8849}.dashboard details{margin-top:16px}.dashboard summary{cursor:pointer}.dashboard details #summary{margin-top:10px}@media(max-width:580px){.matrix{font-size:.82rem}.round-grid{gap:5px}.round-grid .filter{min-width:0;padding:7px;font-size:.79rem}.matrix th,.matrix td{padding:7px 1px}.cell{padding:4px}.filters{gap:6px}}
+.entry.review-flag,.card.review-flag,.matrix .review-flag{outline:3px solid #ffea00;outline-offset:-3px;background:#fffde8;border-radius:8px}
+.entry.review-flag :is(a,small,span),.card.review-flag .card-title,.matrix .review-flag :is(a,span){color:#ad1324;font-weight:900}
+.card.review-flag .card-title::before{content:none}
+.card.review-flag .unit-head{flex-wrap:wrap}
+.card.review-flag .card-title span::after,.matrix .review-flag small::after{content:"重點複習";display:inline-block;font-size:.73rem;font-weight:800;border-radius:4px;color:#a31020;background:#fff066;padding:1px 5px;margin-inline-start:5px}
+.matrix .review-flag{padding-inline:8px}
+.quest-grid,.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}.quest-card,.map-node,.quest-active,.quest-result{border-radius:12px;padding:13px;background:#eff7f0;border:1px solid #bccfc1}.quest-card:nth-child(2){background:#fff5df;border-color:#e3c586}.quest-card h4{font-size:1.2rem;margin:4px 0}.quest-card strong,.quest-card small,.quest-result,.panel details small{display:block}.quest-card button,.quest-active>*{margin:3px}.quest-active,.quest-result{margin-bottom:10px}.map-grid{padding:12px 0}.map-node{background:white}.map-review{outline:3px solid #ffea00;outline-offset:-3px}.map-review>a,.map-review>span{color:#ad1324;font-weight:900}.lights{display:flex;gap:5px;margin-top:8px}.lights span{border-radius:5px;background:#ececea;padding:3px 7px;font-size:.8rem}.lights .lit{background:#d5efdc;color:#215636;font-weight:800}.panel details{padding:7px 0}.quest-active{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.quest-card .filter:first-of-type{background:#28583f;color:white}
+</style>
+<style id="subject-theme">
+:root{--subject:#235986;--wash:#f2f5f8;--edge:#c1d1dd;--red:var(--subject);--line:var(--edge)}
+body{background:radial-gradient(var(--edge) 1px,transparent 1px) 0 0/22px 22px,var(--wash)}
+header h1,.dashboard h2,.panel h3,.group-identity h2,.summary-card strong,.filters label,.panel a,.card a{color:var(--subject)}
+.dashboard,.card:not(.done){border-top-color:var(--subject)}
+.pill,.summary-card,.unit-head a,.quest-card,.quest-card:nth-child(2),.quest-active,.quest-result{background:var(--wash);border-color:var(--edge)}
+.quest-card{border-left:4px solid var(--subject)}
+a.back-home,.back-home a,.quest-card .filter:first-of-type,.filter[aria-pressed=true],.btn[aria-pressed=true]{background:var(--subject);color:white;border-color:var(--subject)}
+a.back-home,.back-home a,a.back-home:hover,.back-home a:hover{box-shadow:0 0 0 3px var(--edge)}
+.filter,.filters select,.btn.secondary{border-color:var(--edge);color:var(--subject)}
+.card input[type=checkbox],.summary-card progress{accent-color:var(--subject)}
+:where(button,a,select,input):focus-visible{outline:3px solid var(--subject);outline-offset:2px}
 </style>
 </head>
-<body><main class="wrap"><header><a class="back-home" href="https://nicktsai88.github.io/List/">↩ 返回快樂學習百寶箱</a><div class="pill">📚 國中會考・公民科</div><h1>公民科解析目錄</h1><p>依題庫分類，快速找到每一回的解析教學</p><div class="pill">☁️ Firebase 雲端同步版 v3</div><div class="pill" id="stats"></div><div class="toolbar"><button type="button" class="btn" id="addGroup">＋ 新增主要分類</button><input class="search" id="search" type="search" placeholder="🔎 搜尋分類或解析項目" aria-label="搜尋分類或解析項目"></div><div class="notice" id="syncStatus">☁️ 正在連線雲端；連線完成後可跨裝置同步。</div><div class="toolbar"><button type="button" class="btn secondary" id="export">⬇ 匯出備份</button><button type="button" class="btn secondary" id="import">⬆ 匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></header><div id="groups"></div><footer>✍️ 可新增分類與解析連結，也可標記完成進度</footer></main><div class="modal-back" id="modal" hidden><form class="modal" id="form"><h2 id="modalTitle"></h2><label class="field">名稱 <input id="name" maxlength="100" required placeholder="例如：第 1 回解析"></label><label class="field" id="urlField">解析網址或檔名（可稍後填寫）<input id="url" maxlength="2048" placeholder="例如：geography-01.html 或 https://..."></label><div class="modal-actions"><button class="btn secondary" type="button" id="cancel">取消</button><button class="btn" type="submit">儲存</button></div></form></div><div class="modal-back" id="coverModal" hidden><form class="modal" id="coverForm" aria-labelledby="coverTitle"><h2 id="coverTitle">書本封面</h2><label class="field">選擇封面圖片<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="cover-hint">支援 JPG、PNG、WebP，每張最多 5 MB。選好圖片後，按「上傳並儲存」同步到雲端。</p><img id="coverPreview" class="cover-preview" alt="封面預覽" hidden><progress id="coverProgress" class="cover-progress" max="100" value="0" hidden></progress><p id="coverStatus" class="cover-hint" role="status" aria-live="polite"></p><div class="modal-actions"><button type="button" class="btn secondary" id="coverCancel">取消</button><button type="submit" class="btn" id="coverSave" disabled>上傳並儲存</button></div></form></div><div id="toast" role="status" hidden></div>
+<body><main class="wrap"><header><a class="back-home" href="https://nicktsai88.github.io/List/">↩ 返回快樂學習百寶箱</a><div class="pill">📚 國中會考・公民科</div><h1>公民科解析目錄</h1><p>依題庫分類，快速找到每一回的解析教學</p><div class="pill">☁️ Firebase 雲端同步版 v3</div><div class="pill" id="stats"></div><div class="toolbar"><button type="button" class="btn" id="addGroup">＋ 新增主要分類</button><input class="search" id="search" type="search" placeholder="🔎 搜尋分類或解析項目" aria-label="搜尋分類或解析項目"></div><div class="notice" id="syncStatus">☁️ 正在連線雲端；連線完成後可跨裝置同步。</div><div class="toolbar"><button type="button" class="btn secondary" id="export">⬇ 匯出備份</button><button type="button" class="btn secondary" id="import">⬆ 匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></header><section class="dashboard" aria-labelledby="dashTitle"><h2 id="dashTitle">公民科闖關儀表板</h2><div id="visual"></div><details><summary>三人累計紀錄（全部題庫）</summary><div id="summary"></div></details></section><div id="groups"></div><footer>✍️ 可新增分類與解析連結，也可標記完成進度</footer></main><div class="modal-back" id="modal" hidden><form class="modal" id="form"><h2 id="modalTitle"></h2><label class="field">名稱 <input id="name" maxlength="100" required placeholder="例如：第 1 回解析"></label><label class="field" id="urlField">解析網址或檔名（可稍後填寫）<input id="url" maxlength="2048" placeholder="例如：geography-01.html 或 https://..."></label><div class="modal-actions"><button class="btn secondary" type="button" id="cancel">取消</button><button class="btn" type="submit">儲存</button></div></form></div><div class="modal-back" id="coverModal" hidden><form class="modal" id="coverForm" aria-labelledby="coverTitle"><h2 id="coverTitle">書本封面</h2><label class="field">選擇封面圖片<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="cover-hint">支援 JPG、PNG、WebP，每張最多 5 MB。選好圖片後，按「上傳並儲存」同步到雲端。</p><img id="coverPreview" class="cover-preview" alt="封面預覽" hidden><progress id="coverProgress" class="cover-progress" max="100" value="0" hidden></progress><p id="coverStatus" class="cover-hint" role="status" aria-live="polite"></p><div class="modal-actions"><button type="button" class="btn secondary" id="coverCancel">取消</button><button type="submit" class="btn" id="coverSave" disabled>上傳並儲存</button></div></form></div><div id="toast" role="status" hidden></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
@@ -27,14 +55,227 @@ function validCover(value){if(value===undefined||value==='')return true;if(typeo
 function valid(data){return Array.isArray(data)&&data.length<=500&&data.every(g=>g&&typeof g.id==='string'&&typeof g.name==='string'&&g.name.length<=100&&validCover(g.coverUrl)&&Array.isArray(g.items)&&g.items.length<=2000&&g.items.every(i=>i&&typeof i.id==='string'&&typeof i.name==='string'&&i.name.length<=100&&typeof i.url==='string'&&i.url.length<=2048));}
 let groups=defaults,ready=false,queue=Promise.resolve();const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),ref=doc(db,FIRESTORE_DOCUMENT_PATH),storage=getStorage(app);
 function status(message){$('#syncStatus').textContent=message}
-function commit(change){if(!ready){toast('雲端尚未連線，請稍後再試');return Promise.resolve(false)}queue=queue.then(async()=>{status('☁️ 儲存中…');let next;await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(snap.exists()&&!valid(snap.data().groups))throw Error('雲端資料格式異常，已停止儲存以保護原資料');const current=snap.exists()?snap.data().groups:defaults;next=structuredClone(current);change(next);if(!valid(next))throw Error('invalid');tx.set(ref,{groups:next,updatedAt:new Date()})});groups=next;render();status('☁️ 已同步至雲端');return true}).catch(err=>{console.error(err);status('⚠️ 雲端儲存失敗：請檢查 Firestore 權限及網路');toast('儲存失敗，請重試');return false});return queue}
-onAuthStateChanged(auth,user=>{if(!user){signInAnonymously(auth).catch(err=>{console.error(err);status('⚠️ 無法登入雲端：請啟用 Firebase 匿名登入')});return}onSnapshot(ref,snap=>{if(snap.metadata.fromCache){ready=false;status('⚠️ 目前為快取資料，等待網路連線');return}if(snap.exists()&&!valid(snap.data().groups)){ready=false;status('⚠️ 雲端資料格式異常，已停止編輯；請先檢查資料');return}groups=snap.exists()?snap.data().groups:defaults;ready=true;status('☁️ 已同步至雲端');render()},err=>{console.error(err);ready=false;status('⚠️ 無法讀取雲端：請檢查 Firestore 規則及網路')})});
+function commit(change){if(!ready){toast('雲端尚未連線，請稍後再試');return Promise.resolve(false)}queue=queue.then(async()=>{status('☁️ 儲存中…');let next;await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(snap.exists()&&!valid(snap.data().groups))throw Error('雲端資料格式異常，已停止儲存以保護原資料');const current=snap.exists()?snap.data().groups:defaults;next=structuredClone(current);change(next);if(!valid(next))throw Error('invalid');tx.set(ref,{groups:next,updatedAt:new Date()},{merge:true})});groups=next;render();status('☁️ 已同步至雲端');return true}).catch(err=>{console.error(err);status('⚠️ 雲端儲存失敗：請檢查 Firestore 權限及網路');toast('儲存失敗，請重試');return false});return queue}
+onAuthStateChanged(auth,user=>{if(!user){signInAnonymously(auth).catch(err=>{console.error(err);status('⚠️ 無法登入雲端：請啟用 Firebase 匿名登入')});return}onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(snap.metadata.fromCache){ready=false;status('⚠️ 目前為快取資料，等待網路連線');return}if(snap.exists()&&!valid(snap.data().groups)){ready=false;status('⚠️ 雲端資料格式異常，已停止編輯；請先檢查資料');return}groups=snap.exists()?snap.data().groups:defaults;ready=true;status('☁️ 已同步至雲端');render()},err=>{console.error(err);ready=false;status('⚠️ 無法讀取雲端：請檢查 Firestore 規則及網路')})});
 let edit=null;let query='';const host=$('#groups');
 
 function toast(message){const el=$('#toast');el.textContent=message;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,3500)}
 function button(label,action,groupId,itemId,cls='ghost'){const b=document.createElement('button');b.type='button';b.className='btn '+cls;b.textContent=label;b.addEventListener('click',()=>action(groupId,itemId));return b}
 function safeUrl(raw){const s=raw.trim();if(!s)return '';if(/[\u0000-\u001f\\]/.test(s)||s.startsWith('//'))return null;try{const u=new URL(s,location.href);if(['http:','https:'].includes(u.protocol))return s}catch{}return null}
-function render(){host.replaceChildren();let total=0,done=0;const q=query.toLocaleLowerCase();for(const [groupIndex,g] of groups.entries()){total+=g.items.length;done+=g.items.filter(i=>i.done).length;const matched=g.name.toLocaleLowerCase().includes(q);const items=matched?g.items:g.items.filter(i=>i.name.toLocaleLowerCase().includes(q));if(q&&!matched&&!items.length)continue;const section=document.createElement('section');section.className='group';const head=document.createElement('div');head.className='group-head';const h=document.createElement('h2');h.textContent='📖 '+g.name;const actions=document.createElement('div');actions.className='group-actions';const count=document.createElement('span');count.className='count';count.textContent=`${g.items.length} 個項目`;const up=button('↑ 上移',moveGroup,g.id,-1),down=button('↓ 下移',moveGroup,g.id,1);up.classList.add('order-button');down.classList.add('order-button');up.disabled=Boolean(q)||groupIndex===0;down.disabled=Boolean(q)||groupIndex===groups.length-1;up.title=q?'請先清除搜尋再調整排序':up.disabled?'已是第一個主要分類':'將主要分類往上移';down.title=q?'請先清除搜尋再調整排序':down.disabled?'已是最後一個主要分類':'將主要分類往下移';up.setAttribute('aria-label',`${g.name}：往上移`);down.setAttribute('aria-label',`${g.name}：往下移`);actions.append(count,button('＋ 新增次要項目',openItem,g.id,null,'secondary'),up,down,button('編輯分類',openGroup,g.id),button('刪除分類',removeGroup,g.id));const identity=document.createElement('div');identity.className='group-identity';if(g.coverUrl&&validCover(g.coverUrl)){const cover=document.createElement('img');cover.className='book-cover';cover.src=g.coverUrl;cover.alt=g.name+'書本封面';cover.loading='lazy';cover.addEventListener('error',()=>{cover.hidden=true;const hint=document.createElement('span');hint.className='muted';hint.textContent='封面暫時無法載入';identity.prepend(hint)},{once:true});identity.append(cover)}identity.append(h);actions.append(button(g.coverUrl?'更換封面':'上傳封面',openCover,g.id));if(g.coverUrl)actions.append(button('移除封面',removeCover,g.id));head.append(identity,actions);section.append(head);const grid=document.createElement('div');grid.className='grid';if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=q?'沒有符合搜尋的項目':'尚無解析項目，點選「新增次要項目」開始建立。';grid.append(empty)}items.forEach(item=>{const card=document.createElement('article');card.className='card'+(item.done?' done':'');const title=document.createElement('div');title.className='card-title';title.textContent=item.name;card.append(title);const url=safeUrl(item.url);if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='🔗 開啟解析教學 ↗';card.append(link)}else{const hint=document.createElement('div');hint.className='muted';hint.textContent='尚未設定解析連結';card.append(hint)}const controls=document.createElement('div');controls.className='card-actions';controls.append(button(item.done?'✅ 已完成':'○ 標記完成',toggleDone,g.id,item.id),button('編輯',openItem,g.id,item.id),button('刪除',removeItem,g.id,item.id));card.append(controls);grid.append(card)});section.append(grid);host.append(section)}if(!host.children.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=query?'沒有符合搜尋的分類或項目':'尚無分類，點選「新增主要分類」開始建立。';host.append(empty)}$('#stats').textContent=`✅ 已完成 ${done} / ${total} 個解析項目`}
+const grades=['A++','A+','A','B++','B+','B','C'];
+const learners=['Nick','洋','澄'];
+const modes={edit:new Set(),remove:new Set()};
+function el(tag,content,cls){const node=document.createElement(tag);if(content!==undefined)node.textContent=content;if(cls)node.className=cls;return node}
+function record(item,person,round){
+ const entry=item.practice?.[person]?.[round]||{};
+ return entry.score==='b'?{...entry,score:'B'}:entry;
+}
+function drawHistory(){
+ const units=groups.flatMap(g=>g.items);
+ const cards=learners.map(person=>{
+  const counts=[0,0,0];const distribution=new Map(grades.map(grade=>[grade,0]));let pending=0;
+  for(const item of units)for(let round=0;round<3;round++){
+   const entry=record(item,person,round);
+   if(entry.done){counts[round]++;if(distribution.has(entry.score))distribution.set(entry.score,distribution.get(entry.score)+1);else pending++}
+  }
+  const done=counts.reduce((a,b)=>a+b,0),total=units.length*3;
+  const percent=total?Math.round(100*done/total):0;
+  const card=el('div',undefined,'summary-card'),bar=el('progress');
+  bar.max=100;bar.value=percent;bar.setAttribute('aria-label',person+'刷題完成率');
+  card.append(el('strong',person),el('div','已刷 '+done+' / '+total+' 次 · '+percent+'%'),bar,
+    el('div','第 1／2／3 刷：'+counts.join('／')+' 單元'),
+    el('strong','成績分布'), el('div',grades.map(grade=>grade+'：'+distribution.get(grade)).join('　')), el('small','已刷待登錄級距：'+pending+' 次'));
+  return card;
+ });
+ $('#summary').replaceChildren(...cards);
+}
+
+const view={person:'Nick',group:''};
+const targets={};
+for(const person of learners){
+ try{targets[person]=localStorage.getItem(FIRESTORE_DOCUMENT_PATH+'|goal|'+person)}catch{}
+ if(!grades.includes(targets[person]))targets[person]='A';
+}
+function control(text,action){
+ const b=el('button',text,'filter');b.type='button';b.onclick=action;return b;
+}
+function picker(label,options,value,onchange){
+ const field=el('label',label+' '),select=el('select');
+ for(const [key,name] of options)select.add(new Option(name,key));
+ select.value=value;select.onchange=()=>onchange(select.value);field.append(select);return field;
+}
+function lesson(row,label){
+ const url=safeUrl(row.item.url);
+ if(!url)return el('span',label);
+ const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function gotoEntry(row,round){
+ if(query){query='';$('#search').value='';render()}
+ const card=Array.from(host.querySelectorAll('.card')).find(c=>c.dataset.unit===row.item.id&&c.dataset.group===row.g.id);
+ if(!card)return;
+ const index=learners.indexOf(view.person)*3+(round??0);
+ const target=card.querySelectorAll('.practice select')[index];target.focus({preventScroll:true});card.scrollIntoView({block:'center'});
+}
+function panel(title){const p=el('section',undefined,'panel');p.append(el('h3',title));return p}
+
+const questState=new Map(), rotation=new Map();
+function today(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ return ['year','month','day'].map(key=>parts.find(p=>p.type===key).value).join('-');
+}
+function missionKey(person){return FIRESTORE_DOCUMENT_PATH+'|quest-v1|'+today()+'-'+person}
+function activeMission(person){
+ const key=missionKey(person);
+ if(!questState.has(key)){try{questState.set(key,JSON.parse(localStorage.getItem(key)))}catch{questState.set(key,null)}}
+ return questState.get(key);
+}
+function startMission(row,round){
+ const key=missionKey(view.person),mission={gid:row.g.id,iid:row.item.id,round};
+ questState.set(key,mission);try{localStorage.setItem(key,JSON.stringify(mission))}catch{}
+ drawSummary();
+ const url=safeUrl(row.item.url);
+ if(url)window.open(url,'_blank','noopener,noreferrer');
+ else gotoEntry(row,round);
+}
+function nextGoal(score){return grades[Math.max(0,grades.indexOf(score)-1)]}
+function outcome(item,person,round){
+ const entry=record(item,person,round),prior=Array.from({length:round},(_,i)=>record(item,person,i)).filter(e=>e.done&&grades.includes(e.score)).at(-1);
+ const current=entry.score,previous=prior?.score;
+ if(!grades.includes(current))return '第 '+(round+1)+' 刷完成，這一格已點亮！';
+ const gain=grades.indexOf(previous)-grades.indexOf(current);
+ if(previous&&gain>0)return '突破成功！'+previous+' → '+current+'，進步 '+gain+' 級';
+ return '第 '+(round+1)+' 刷完成 · '+current+(current==='A++'?'，已達最高級距！':'｜下次挑戰 '+nextGoal(current));
+}
+function missions(rows,priority){
+ const p=panel('今日任務'), day=today(), person=view.person, active=activeMission(person);
+ const all=groups.flatMap(g=>g.items.map(item=>({g,item})));
+ const selected=all.find(r=>r.g.id===active?.gid&&r.item.id===active.iid);
+ const complete=all.flatMap(r=>[0,1,2].filter(i=>{const e=record(r.item,person,i);return e.done&&e.questDay===day}).map(i=>({r,i})));
+ if(complete.length){
+  for(const {r,i} of complete)p.append(el('strong','✓ '+r.item.name+'｜'+outcome(r.item,person,i),'quest-result'));
+  return p;
+ }
+ if(selected&&!record(selected.item,person,active.round).done){
+  const line=el('div',undefined,'quest-active');
+  line.append(el('b','進行中｜'+selected.g.name+' · '+selected.item.name),lesson(selected,'開啟解析 ↗'),control('登錄第 '+(active.round+1)+' 刷',()=>gotoEntry(selected,active.round)));
+  p.append(line);
+ }
+ const fresh=rows.filter(r=>r.rounds.every(e=>!e.done));
+ const retry=priority.filter(r=>r.rounds.some(e=>!e.done));
+ const continuing=rows.filter(r=>r.rounds.some(e=>e.done)&&r.rounds.some(e=>!e.done));
+ const cards=el('div',undefined,'quest-grid');
+ for(const [type,pool] of [['探索新關',fresh],[retry.length?'再戰挑戰':'接續練習',retry.length?retry:continuing]]){
+  const card=el('article',undefined,'quest-card');card.append(el('strong',type));cards.append(card);
+  if(!pool.length){card.append(el('p',type==='探索新關'?'目前題庫沒有尚未開始的單元。':'目前沒有可接續的單元。'));continue}
+  const key=[day,person,view.group,type].join('|'),offset=rotation.get(key)||0;
+  const seed=Array.from(key).reduce((a,c)=>(31*a+c.charCodeAt(0))>>>0,0);
+  const row=pool[(seed+offset)%pool.length],i=row.rounds.findIndex(e=>!e.done);
+  card.append(el('small',row.g.name),el('h4',row.item.name));
+  card.append(el('p',row.last?'上次 '+row.last+' · '+(row.last==='A++'?'挑戰保持 A++':'這次挑戰 '+nextGoal(row.last)):'完成第 '+(i+1)+' 刷，點亮關卡進度。'));
+  card.append(control('開始第 '+(i+1)+' 刷',()=>startMission(row,i)));
+  if(pool.length>1)card.append(control('換一關',()=>{rotation.set(key,offset+1);drawSummary()}));
+ }
+ p.append(cards);return p;
+}
+const reviewKeys=new Set();
+function reviewKey(groupId,itemId){return JSON.stringify([groupId,itemId])}
+function drawSummary(){
+ if(view.group&&!groups.some(g=>g.id===view.group))view.group='';
+ const rows=[];
+ for(const g of groups.filter(g=>!view.group||g.id===view.group))for(const item of g.items){
+  const rounds=[0,1,2].map(i=>record(item,view.person,i));
+  const scores=rounds.filter(e=>e.done&&grades.includes(e.score)).map(e=>e.score);
+  const last=scores.at(-1),prev=scores.at(-2);
+  const trend=prev===undefined?'':grades.indexOf(prev)-grades.indexOf(last);
+  rows.push({g,item,rounds,last,prev,trend});
+ }
+ const shell=$('#visual'),filters=el('div',undefined,'filters');
+ const people=el('div',undefined,'people');
+ for(const name of learners){const b=control(name,()=>{view.person=name;drawSummary()});b.setAttribute('aria-pressed',String(view.person===name));people.append(b)}
+ filters.append(people,picker('題庫',[['','全部題庫'],...groups.map(g=>[g.id,g.name])],view.group,value=>{view.group=value;drawSummary()}),
+ picker('目標級距',grades.map(x=>[x,x]),targets[view.person],value=>{targets[view.person]=value;try{localStorage.setItem(FIRESTORE_DOCUMENT_PATH+'|goal|'+view.person,value)}catch{}drawSummary()}));
+ const review=panel('優先複習'),pending=panel('待補級距');
+ const rank=grades.indexOf(targets[view.person]);
+ const priority=rows.filter(r=>r.trend<0||(r.last&&grades.indexOf(r.last)>rank)).sort((a,b)=>Number(b.trend<0)-Number(a.trend<0)||grades.indexOf(b.last)-grades.indexOf(a.last));
+ reviewKeys.clear();
+ for(const r of priority)reviewKeys.add(reviewKey(r.g.id,r.item.id));
+ for(const card of host.querySelectorAll('.card'))card.classList.toggle('review-flag',reviewKeys.has(reviewKey(card.dataset.group,card.dataset.unit)));
+ for(const r of priority){
+  const line=el('div',undefined,'entry'),reason=r.trend<0?'↓ '+r.prev+' → '+r.last:r.trend===0?'連續兩刷 '+r.last+'，低於目標':'最近 '+r.last+'，目標 '+targets[view.person];
+  line.classList.add('review-flag');line.append(lesson(r,r.g.name+'｜'+r.item.name),el('small',reason));
+  if(!safeUrl(r.item.url))line.append(control('查看單元',()=>gotoEntry(r)));
+  review.append(line);
+ }
+ if(!priority.length)review.append(el('p',rows.some(r=>r.last)?'目前沒有級距下降或低於目標的單元。':'登錄級距後，這裡會列出優先複習的單元。'));
+ let missing=0;
+ for(const r of rows)r.rounds.forEach((e,i)=>{if(e.done&&!grades.includes(e.score)){missing++;pending.append(control(r.g.name+'｜'+r.item.name+' · 第 '+(i+1)+' 刷　補登',()=>gotoEntry(r,i)))}});
+ if(!missing)pending.append(el('p','目前沒有待補登的級距。'));
+ const heat=panel('單元三刷熱力圖');heat.id='heat';
+ const table=el('table'),head=table.createTHead().insertRow();for(const s of ['單元','第 1 刷','第 2 刷','第 3 刷','趨勢'])head.append(el('th',s));
+ const tbody=table.createTBody();
+ for(const r of rows){
+  const tr=tbody.insertRow(),unit=tr.insertCell();unit.append(el('small',r.g.name),lesson(r,r.item.name));
+  unit.classList.toggle('review-flag',reviewKeys.has(reviewKey(r.g.id,r.item.id)));
+  for(const e of r.rounds){const td=tr.insertCell(),grade=e.done&&grades.includes(e.score)?e.score:'';
+   td.append(el('span',grade||(e.done?'待登錄':'未刷'),'cell '+(grade?'tone'+grade[0]:e.done?'awaiting':'')))}
+  tr.insertCell().textContent=r.prev===undefined?'—':r.trend>0?'↑ 進步':r.trend<0?'↓ 下降':'→ 持平';
+ }
+ const scroller=el('div',undefined,'matrix');scroller.append(table);heat.append(scroller);
+ if(!tbody.rows.length)heat.append(el('p','此範圍尚無單元。'));
+ const pair=el('div',undefined,'pair');pair.append(review,pending);
+ shell.replaceChildren(filters,missions(rows,priority),pair,heat);
+}
+
+function updateUnit(gid,iid,change){
+ return commit(data=>{const item=data.find(g=>g.id===gid)?.items.find(i=>i.id===iid);
+ if(!item)throw Error('單元已刪除');change(item)}).then(ok=>{if(!ok)render();return ok});
+}
+function practiceCell(g,item,person,round){
+ const entry=record(item,person,round),cell=el('td'),check=el('input'),score=el('select');
+ const label=item.name+' '+person+' 第 '+(round+1)+' 刷';
+ check.type='checkbox';check.checked=Boolean(entry.done);check.setAttribute('aria-label',label+' 完成');
+ score.setAttribute('aria-label',label+' 級距');score.add(new Option('級距',''));
+ for(const grade of grades)score.add(new Option(grade,grade));
+ if(Number.isInteger(entry.score)){
+  const legacy=new Option('原 '+entry.score+' 分','legacy');legacy.disabled=true;score.add(legacy);score.value='legacy';
+ }else score.value=grades.includes(entry.score)?entry.score:'';
+ function save(patch){
+ const active=activeMission(person),day=today();
+ const chosen=active?.gid===g.id&&active.iid===item.id&&active.round===round;
+ check.disabled=true;score.disabled=true;return updateUnit(g.id,item.id,target=>{
+  target.practice??={};target.practice[person]??={};
+  const previous=record(target,person,round);
+  const next={...previous,...patch};
+  if(!next.done)delete next.questDay;
+  else if(chosen&&!previous.done)next.questDay=day;
+  target.practice[person][round]=next;
+ }).then(ok=>{if(ok&&patch.done){const current=group(g.id)?.items.find(x=>x.id===item.id);if(current)toast(outcome(current,person,round))}return ok})}
+ check.onchange=()=>{if(!check.checked&&score.value!==''&&!confirm('取消這次刷題並清除 '+person+' 的成績？')){check.checked=true;return}
+  save(check.checked?{done:true}:{done:false,score:null})};
+ score.onchange=()=>save(score.value===''?{score:null}:{done:true,score:score.value});
+ cell.append(check,score);return cell;
+}
+function unitCard(g,item){
+ const card=el('article',undefined,'card'+(item.done?' done':''));
+ card.dataset.unit=item.id;card.dataset.group=g.id;
+ card.classList.toggle('review-flag',reviewKeys.has(reviewKey(g.id,item.id)));
+ const head=el('div',undefined,'unit-head'),title=el('label',undefined,'card-title'),check=el('input');
+ check.type='checkbox';check.checked=Boolean(item.done);check.title='編輯完成';check.setAttribute('aria-label',item.name+' 編輯完成');
+ check.onchange=()=>{const value=check.checked;check.disabled=true;updateUnit(g.id,item.id,i=>{i.done=value})};
+ title.append(check,el('span',item.name));head.append(title);
+ const url=safeUrl(item.url);
+ if(url){const link=el('a','開啟解析教學 ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';head.append(link)}
+ else head.append(el('span','尚無教學連結','lesson-missing'));
+ const table=el('table',undefined,'practice');table.setAttribute('aria-label',item.name+' 刷題紀錄');
+ const heading=table.createTHead().insertRow();for(const label of ['使用者','第 1 刷','第 2 刷','第 3 刷']){const th=el('th',label);th.scope='col';heading.append(th)}
+ const body=table.createTBody();for(const person of learners){const row=body.insertRow(),th=el('th',person);th.scope='row';row.append(th);
+ for(let round=0;round<3;round++)row.append(practiceCell(g,item,person,round))}
+ card.append(head,table);
+ if(modes.edit.has(g.id))card.append(button('編輯「'+item.name+'」',openItem,g.id,item.id));
+ if(modes.remove.has(g.id))card.append(button('刪除「'+item.name+'」',removeItem,g.id,item.id));
+ return card;
+}
+function render(){drawSummary();drawHistory();host.replaceChildren();let total=0,done=0;const q=query.toLocaleLowerCase();for(const [groupIndex,g] of groups.entries()){total+=g.items.length;done+=g.items.filter(i=>i.done).length;const matched=g.name.toLocaleLowerCase().includes(q);const items=matched?g.items:g.items.filter(i=>i.name.toLocaleLowerCase().includes(q));if(q&&!matched&&!items.length)continue;const section=document.createElement('section');section.className='group';const head=document.createElement('div');head.className='group-head';const h=document.createElement('h2');h.textContent='📖 '+g.name;const actions=document.createElement('div');actions.className='group-actions';const count=document.createElement('span');count.className='count';count.textContent=`${g.items.length} 個項目`;const up=button('↑ 上移',moveGroup,g.id,-1),down=button('↓ 下移',moveGroup,g.id,1);up.classList.add('order-button');down.classList.add('order-button');up.disabled=Boolean(q)||groupIndex===0;down.disabled=Boolean(q)||groupIndex===groups.length-1;up.title=q?'請先清除搜尋再調整排序':up.disabled?'已是第一個主要分類':'將主要分類往上移';down.title=q?'請先清除搜尋再調整排序':down.disabled?'已是最後一個主要分類':'將主要分類往下移';up.setAttribute('aria-label',`${g.name}：往上移`);down.setAttribute('aria-label',`${g.name}：往下移`);actions.append(count,button('＋ 新增次要項目',openItem,g.id,null,'secondary'),up,down,button('編輯分類',openGroup,g.id),button('刪除分類',removeGroup,g.id));const identity=document.createElement('div');identity.className='group-identity';if(g.coverUrl&&validCover(g.coverUrl)){const cover=document.createElement('img');cover.className='book-cover';cover.src=g.coverUrl;cover.alt=g.name+'書本封面';cover.loading='lazy';cover.addEventListener('error',()=>{cover.hidden=true;const hint=document.createElement('span');hint.className='muted';hint.textContent='封面暫時無法載入';identity.prepend(hint)},{once:true});identity.append(cover)}identity.append(h);actions.append(button(g.coverUrl?'更換封面':'上傳封面',openCover,g.id));if(g.coverUrl)actions.append(button('移除封面',removeCover,g.id));for(const [mode,label] of [['edit','編輯單元'],['remove','刪除單元']]){const b=button(label,()=>{const set=modes[mode];if(set.has(g.id))set.delete(g.id);else set.add(g.id);render()});b.setAttribute('aria-pressed',String(modes[mode].has(g.id)));actions.append(b)}head.append(identity,actions);section.append(head);const grid=document.createElement('div');grid.className='grid';if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=q?'沒有符合搜尋的項目':'尚無解析項目，點選「新增次要項目」開始建立。';grid.append(empty)}items.forEach(item=>grid.append(unitCard(g,item)));section.append(grid);host.append(section)}if(!host.children.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=query?'沒有符合搜尋的分類或項目':'尚無分類，點選「新增主要分類」開始建立。';host.append(empty)}$('#stats').textContent=`✅ 已完成 ${done} / ${total} 個解析項目`}
 function group(id){return groups.find(g=>g.id===id)}
 function open(kind,gid,iid){edit={kind,gid,iid};const g=group(gid),i=iid&&g?.items.find(x=>x.id===iid);$('#modalTitle').textContent=kind==='group'?(g?'編輯主要分類':'新增主要分類'):(i?'編輯次要項目':'新增次要項目');$('#name').value=kind==='group'?(g?.name||''):(i?.name||'');$('#url').value=i?.url||'';$('#urlField').hidden=kind==='group';$('#modal').hidden=false;$('#name').focus()}
 function openGroup(gid){open('group',gid,null)}function openItem(gid,iid){open('item',gid,iid)}function close(){edit=null;$('#modal').hidden=true}
