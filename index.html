@@ -40,7 +40,10 @@ a.back-home,.back-home a,a.back-home:hover,.back-home a:hover{box-shadow:0 0 0 3
 .card input[type=checkbox],.summary-card progress{accent-color:var(--subject)}
 :where(button,a,select,input):focus-visible{outline:3px solid var(--subject);outline-offset:2px}
 </style>
-</head>
+<style>
+.matrix .cell.round-done{outline:3px solid #72ff39;outline-offset:0;border:1px solid #285e34;border-radius:7px;font-weight:800;box-shadow:0 0 6px 2px #72ff3960}
+.matrix td:has(.round-done){padding-block:10px}
+</style></head>
 <body><main class="wrap"><header><a class="back-home" href="https://nicktsai88.github.io/List/">↩ 返回快樂學習百寶箱</a><div class="pill">📚 國中會考・公民科</div><h1>公民科解析目錄</h1><p>依題庫分類，快速找到每一回的解析教學</p><div class="pill">☁️ Firebase 雲端同步版 v3</div><div class="pill" id="stats"></div><div class="toolbar"><button type="button" class="btn" id="addGroup">＋ 新增主要分類</button><input class="search" id="search" type="search" placeholder="🔎 搜尋分類或解析項目" aria-label="搜尋分類或解析項目"></div><div class="notice" id="syncStatus">☁️ 正在連線雲端；連線完成後可跨裝置同步。</div><div class="toolbar"><button type="button" class="btn secondary" id="export">⬇ 匯出備份</button><button type="button" class="btn secondary" id="import">⬆ 匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></header><section class="dashboard" aria-labelledby="dashTitle"><h2 id="dashTitle">公民科闖關儀表板</h2><div id="visual"></div><details><summary>三人累計紀錄（全部題庫）</summary><div id="summary"></div></details></section><div id="groups"></div><footer>✍️ 可新增分類與解析連結，也可標記完成進度</footer></main><div class="modal-back" id="modal" hidden><form class="modal" id="form"><h2 id="modalTitle"></h2><label class="field">名稱 <input id="name" maxlength="100" required placeholder="例如：第 1 回解析"></label><label class="field" id="urlField">解析網址或檔名（可稍後填寫）<input id="url" maxlength="2048" placeholder="例如：geography-01.html 或 https://..."></label><div class="modal-actions"><button class="btn secondary" type="button" id="cancel">取消</button><button class="btn" type="submit">儲存</button></div></form></div><div class="modal-back" id="coverModal" hidden><form class="modal" id="coverForm" aria-labelledby="coverTitle"><h2 id="coverTitle">書本封面</h2><label class="field">選擇封面圖片<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="cover-hint">支援 JPG、PNG、WebP，每張最多 5 MB。選好圖片後，按「上傳並儲存」同步到雲端。</p><img id="coverPreview" class="cover-preview" alt="封面預覽" hidden><progress id="coverProgress" class="cover-progress" max="100" value="0" hidden></progress><p id="coverStatus" class="cover-hint" role="status" aria-live="polite"></p><div class="modal-actions"><button type="button" class="btn secondary" id="coverCancel">取消</button><button type="submit" class="btn" id="coverSave" disabled>上傳並儲存</button></div></form></div><div id="toast" role="status" hidden></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
@@ -217,7 +220,10 @@ function drawSummary(){
   const tr=tbody.insertRow(),unit=tr.insertCell();unit.append(el('small',r.g.name),lesson(r,r.item.name));
   unit.classList.toggle('review-flag',reviewKeys.has(reviewKey(r.g.id,r.item.id)));
   for(const e of r.rounds){const td=tr.insertCell(),grade=e.done&&grades.includes(e.score)?e.score:'';
-   td.append(el('span',grade||(e.done?'待登錄':'未刷'),'cell '+(grade?'tone'+grade[0]:e.done?'awaiting':'')))}
+   const label=grade||(e.done?'待登錄':'未刷');
+   const badge=el('span',(e.done?'✓ ':'')+label,'cell '+(grade?'tone'+grade[0]:e.done?'awaiting':''));
+   if(e.done){badge.classList.add('round-done');badge.setAttribute('aria-label','已完成，'+label)}
+   td.append(badge)}
   tr.insertCell().textContent=r.prev===undefined?'—':r.trend>0?'↑ 進步':r.trend<0?'↓ 下降':'→ 持平';
  }
  const scroller=el('div',undefined,'matrix');scroller.append(table);heat.append(scroller);
